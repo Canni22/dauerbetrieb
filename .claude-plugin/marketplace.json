@@ -1,0 +1,16 @@
+{
+  "name": "code-labor",
+  "description": "Claude Code plugins by CODE LABOR",
+  "owner": {
+    "name": "CODE LABOR",
+    "email": "contact@code-labor.com",
+    "url": "https://code-labor.com"
+  },
+  "plugins": [
+    {
+      "name": "dauerbetrieb",
+      "source": "./",
+      "description": "Continuous operation for Claude Code: works through a master plan to the end, without questions or interim reports. Asks once before it turns on."
+    }
+  ]
+}

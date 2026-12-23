@@ -1,0 +1,23 @@
+{
+  "name": "dauerbetrieb",
+  "displayName": "Dauerbetrieb",
+  "version": "0.1.0",
+  "description": "Continuous operation for Claude Code: works through a master plan or a large task to the end, without questions or interim reports. Asks once before it turns on, changes no permissions, and restores your settings when you turn it off.",
+  "author": {
+    "name": "CODE LABOR",
+    "email": "contact@code-labor.com",
+    "url": "https://code-labor.com"
+  },
+  "keywords": [
+    "autonomous",
+    "long-running",
+    "master-plan",
+    "workflow",
+    "productivity"
+  ],
+  "repository": "https://github.com/Canni22/dauerbetrieb",
+  "license": "MIT",
+  "network": {
+    "hosts": []
+  }
+}
