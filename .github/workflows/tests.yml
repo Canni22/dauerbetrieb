@@ -25,11 +25,13 @@ jobs:
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
       - name: Plugin
-        run: node --test tests/plugin.test.mjs
+        run: node --test tests/plugin.test.mjs tests/skills-only.test.mjs
       - name: Plugin in the real Claude Code, with scripted replies
         run: node --test tests/claude-code.test.mjs
       - name: Validate
         run: claude plugin validate . --strict
+      - name: Validate the skills-only edition for the plugin directory
+        run: claude plugin validate ./skills-only --profile directory --strict
 
   oldest-node:
     name: Node.js 18
@@ -39,4 +41,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 18
-      - run: node --test tests/plugin.test.mjs
+      - run: node --test tests/plugin.test.mjs tests/skills-only.test.mjs

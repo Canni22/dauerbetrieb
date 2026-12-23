@@ -1,0 +1,20 @@
+{
+  "name": "dauerbetrieb",
+  "displayName": "Dauerbetrieb",
+  "version": "0.1.0",
+  "description": "Works through a plan or a large task to the end, item by item, without asking whether to continue. You start each run yourself. Claude keeps a work list in your project, checks every item and ends with one report. Instructions only: no hooks, no scripts, no settings changes.",
+  "author": {
+    "name": "CODE LABOR",
+    "email": "contact@code-labor.com",
+    "url": "https://code-labor.com"
+  },
+  "keywords": [
+    "plan",
+    "work-list",
+    "long-running",
+    "workflow",
+    "productivity"
+  ],
+  "repository": "https://github.com/Canni22/dauerbetrieb",
+  "license": "MIT"
+}

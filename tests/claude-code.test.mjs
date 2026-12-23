@@ -58,7 +58,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
-function claude(prompt, steps = [], extra = []) {
+function claude(prompt, steps = [], extra = [], plugin = PLUGIN) {
   requests = [];
   script = steps;
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE|ANTHROPIC|GH_|GITHUB_TOKEN)/i.test(k)));
@@ -73,7 +73,7 @@ function claude(prompt, steps = [], extra = []) {
     DISABLE_AUTOUPDATER: '1',
     IS_SANDBOX: '1',
   });
-  const args = ['-p', prompt, '--plugin-dir', PLUGIN, ...extra].map(quote);
+  const args = ['-p', prompt, '--plugin-dir', plugin, ...extra].map(quote);
   return new Promise((resolve, reject) => {
     const p = spawn('claude', args, { cwd: project, env, shell: WINDOWS, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
@@ -140,4 +140,16 @@ test('/dauerbetrieb:off restores everything, new windows are normal again', opti
   assert.equal(settings().idleCompaction, undefined);
   r = await claude('Hello');
   assert.doesNotMatch(r.requests[0] ?? '', /The user turned on Dauerbetrieb/);
+});
+
+test('The skills-only edition starts a run and shows its progress, without hooks or settings', options, async () => {
+  const edition = path.join(PLUGIN, 'skills-only');
+  const old = settings();
+  let r = await claude('/dauerbetrieb:start plan.md', [], [], edition);
+  assert.match(r.requests[0] ?? '', /Work through a plan to the end/, r.out);
+  assert.match(r.requests[0], /The user's task: plan\.md/);
+  assert.equal(r.requests.length, 1);
+  r = await claude('/dauerbetrieb:status', [], [], edition);
+  assert.match(r.requests[0] ?? '', /Show the progress of a run/, r.out);
+  assert.deepEqual(settings(), old);
 });

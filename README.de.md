@@ -90,6 +90,10 @@ Jede Änderung wird unter Windows, macOS und Linux im echten Claude Code geteste
 
 In normalen Claude-Chats gibt es nur die Anleitung von `/dauerbetrieb:start`. Der automatische Teil braucht Claude Code.
 
+## Fassung nur mit Skills
+
+Im Ordner [skills-only](skills-only) liegt eine kleinere Fassung für Anthropics Plugin-Verzeichnis, das Hooks und Skripte nur von verifizierten Organisationen annimmt. Sie enthält `/dauerbetrieb:start` und `/dauerbetrieb:status`, wirkt nur in dem Fenster, in dem du sie startest, und ändert keine Einstellungen. Der Rest dieser Seite beschreibt die volle Fassung.
+
 ## Deinstallieren
 
 Zuerst `/dauerbetrieb:off`, damit deine alten Einstellungen zurückkommen, dann das Plugin entfernen. Den Ordner `~/.claude/dauerbetrieb/` kannst du danach löschen.

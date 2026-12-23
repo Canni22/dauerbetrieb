@@ -90,6 +90,10 @@ Every change is tested on Windows, macOS and Linux inside the real Claude Code, 
 
 In regular Claude chats only the instructions of `/dauerbetrieb:start` are available. The automatic part needs Claude Code.
 
+## Skills-only edition
+
+The folder [skills-only](skills-only) holds a smaller edition for Anthropic's plugin directory, which accepts hooks and scripts only from verified organizations. It contains `/dauerbetrieb:start` and `/dauerbetrieb:status`, works only in the session where you start it and changes no settings. The rest of this page describes the full edition.
+
 ## Uninstall
 
 Run `/dauerbetrieb:off` first so your old settings come back, then remove the plugin. The folder `~/.claude/dauerbetrieb/` can be deleted afterwards.
