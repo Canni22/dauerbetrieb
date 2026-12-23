@@ -345,10 +345,7 @@ function onStop(e) {
     return inBackground ? null : { systemMessage: T.stuck(MAX_WITHOUT_PROGRESS, list.open.length) };
   }
   write(runFile(e.session_id), { ...run, hash, idle });
-  return {
-    decision: 'block',
-    reason: T.goOn(list.open.length, list.open[0].slice(0, 200), list.file) + (inBackground ? T.goOnWaiting : ''),
-  };
+  return context('Stop', T.goOn(list.open.length, list.open[0].slice(0, 200), list.file) + (inBackground ? T.goOnWaiting : ''));
 }
 
 const EVENTS = {

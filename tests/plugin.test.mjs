@@ -214,10 +214,9 @@ test('Keeps going while items are open and stops afterwards', () => {
   command('on');
   writeList(['- [x] Part 1 (checked with: tests)', '- [ ] Part 2: map', '- [ ] Part 3']);
   const r = hook('Stop', { stop_hook_active: false });
-  assert.equal(r.decision, 'block');
-  assert.match(r.reason, /2 items are still open. Next: "Part 2: map"/);
+  assert.match(text(r), /2 items are still open. Next: "Part 2: map"/);
   writeList(['- [x] Part 1', '- [x] Part 2', '- [~] Part 3 in progress']);
-  assert.match(hook('Stop', { stop_hook_active: true }).reason, /1 item is still open/);
+  assert.match(text(hook('Stop', { stop_hook_active: true })), /1 item is still open/);
   writeList(['- [x] Part 1', '- [x] Part 2', '- [-] Part 3 (duplicate)']);
   assert.equal(hook('Stop', { stop_hook_active: true }), null);
   assert.match(listText(), /^Status: done$/m);
@@ -234,7 +233,7 @@ test('Stops after five attempts without progress instead of using up the limit',
   command('on');
   writeList(['- [ ] Part 1']);
   const all = Array.from({ length: 6 }, () => hook('Stop', { stop_hook_active: true }));
-  assert.deepEqual(all.map((r) => r.decision ?? 'stop'), ['block', 'block', 'block', 'block', 'block', 'stop']);
+  assert.deepEqual(all.map((r) => (text(r) ? 'go on' : 'stop')), ['go on', 'go on', 'go on', 'go on', 'go on', 'stop']);
   assert.match(all[5].systemMessage, /stopped/);
 });
 
@@ -242,10 +241,10 @@ test('While a build runs in the background, one reminder is enough', () => {
   command('on');
   writeList(['- [ ] Part 1', '- [ ] Part 2']);
   const build = { background_tasks: [{ id: 'b1', type: 'shell', status: 'running', description: 'Build' }] };
-  assert.equal(hook('Stop', build).decision, 'block');
+  assert.match(text(hook('Stop', build)), /you will be woken up/);
   assert.equal(hook('Stop', { ...build, stop_hook_active: true }), null);
   writeList(['- [x] Part 1', '- [ ] Part 2']);
-  assert.equal(hook('Stop', { ...build, stop_hook_active: true }).decision, 'block');
+  assert.match(text(hook('Stop', { ...build, stop_hook_active: true })), /still open/);
 });
 
 test('Other windows stay free', () => {
@@ -255,7 +254,7 @@ test('Other windows stay free', () => {
   // Window 2 only adds an item; that does not make it the owner of the run.
   writeList(['- [ ] Part 1', '- [ ] Part 2'], { id: 'window-1', session: 'window-2' });
   assert.equal(hook('Stop', { session_id: 'window-2' }), null);
-  assert.equal(hook('Stop').decision, 'block');
+  assert.match(text(hook('Stop')), /still open/);
   assert.match(text(start('startup', 'window-3')), /Only pick it up if the user wants to continue/);
 });
 
@@ -266,7 +265,7 @@ test('List in a subfolder, bold labels, Windows line endings', () => {
   const file = path.join(sub, 'DAUERBETRIEB.md');
   fs.writeFileSync(file, '# Dauerbetrieb\r\n\r\n**Status:** running\r\n**Run:** `window-1`\r\n\r\n- [ ] Part 1\r\n- [x] Part 0\r\n');
   hook('PostToolUse', { tool_name: 'Edit', tool_input: { file_path: file }, tool_response: {} });
-  assert.match(hook('Stop').reason, /Next: "Part 1"/);
+  assert.match(text(hook('Stop')), /Next: "Part 1"/);
   hook('UserPromptSubmit', { prompt: 'stop' });
   assert.match(fs.readFileSync(file, 'utf8'), /\*\*Status:\*\* paused\r\n/);
 });
@@ -282,7 +281,7 @@ test('"stop" pauses the run, normal messages do not', () => {
   for (const prompt of ['Stop the music when the menu opens', 'How far are you?', 'continue']) {
     assert.equal(hook('UserPromptSubmit', { prompt }), null, prompt);
   }
-  assert.equal(hook('Stop').decision, 'block');
+  assert.match(text(hook('Stop')), /still open/);
   for (const prompt of ['stop', 'Stopp!', 'pause please', 'hör auf', 'warte mal']) {
     writeList(['- [ ] Part 1']);
     assert.match(text(hook('UserPromptSubmit', { prompt })), /pausing the run/, prompt);
@@ -316,7 +315,7 @@ test('/dauerbetrieb:start covers just this window while the plugin is off', () =
   assert.equal(hook('Stop'), null);
   command('start');
   writeList(['- [ ] Part 1']);
-  assert.equal(hook('Stop').decision, 'block');
+  assert.match(text(hook('Stop')), /still open/);
   assert.deepEqual(settings(), { model: 'opus' });
   assert.equal(start('startup', 'window-2'), null);
 });
@@ -333,7 +332,7 @@ test('German: question, rules, list and messages', () => {
     hook('PostToolUse', { tool_name: 'Write', tool_input: { file_path: listFile() }, tool_response: {} });
   };
   german(['- [ ] Teil 1']);
-  assert.match(hook('Stop').reason, /1 Punkt ist noch offen. Nächster: „Teil 1“/);
+  assert.match(text(hook('Stop')), /1 Punkt ist noch offen. Nächster: „Teil 1“/);
   hook('UserPromptSubmit', { prompt: 'stopp' });
   assert.match(listText(), /^Status: pausiert$/m);
   german(['- [x] Teil 1']);

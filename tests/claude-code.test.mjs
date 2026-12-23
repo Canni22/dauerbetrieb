@@ -15,7 +15,8 @@ const quote = (a) => (WINDOWS && /[\s"]/.test(a) ? `"${a.replace(/"/g, '\\"')}"`
 const installed = spawnSync('claude', ['--version'], { shell: WINDOWS, encoding: 'utf8' });
 const options = { skip: installed.status !== 0 && 'Claude Code is not installed', timeout: 300_000 };
 
-const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'db-real-')));
+// .native also turns short Windows names such as RUNNER~1 into long ones; Claude Code asks before writing to short ones.
+const base = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'db-real-')));
 const cfg = path.join(base, 'config');
 const project = path.join(base, 'project');
 fs.mkdirSync(cfg);
@@ -127,6 +128,7 @@ test('A run goes on until every item is done', options, async () => {
   );
   assert.ok(id, `The window id did not reach the skill. ${r.out}`);
   assert.match(r.requests[0], /The user's task: plan\.md/);
+  assert.ok(fs.existsSync(file), `The work list was not written. ${/"tool_result".{0,400}/.exec(r.requests[1] ?? '')?.[0]}`);
   assert.match(r.requests[2] ?? '', /2 items are still open/, `Claude was allowed to stop too early. ${r.out}`);
   assert.equal(r.requests.length, 4);
   assert.match(fs.readFileSync(file, 'utf8'), /^Status: done$/m);
