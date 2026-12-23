@@ -2,6 +2,10 @@
 
 Dauerbetrieb (German for "continuous operation") lets Claude Code work through a master plan or a large task to the end, without questions or interim reports. Deutsche Anleitung: [README.de.md](README.de.md)
 
+[![Tests](https://github.com/Canni22/dauerbetrieb/actions/workflows/tests.yml/badge.svg)](https://github.com/Canni22/dauerbetrieb/actions/workflows/tests.yml)
+
+![Claude Code finishes the first item and asks whether to continue. The plugin sends it on to the next open item until the whole plan is done.](docs/demo-en.gif)
+
 After installation Claude asks once whether to turn it on. If you say yes, every new window works that way. If you say no, nothing changes.
 
 ## Install
@@ -18,6 +22,8 @@ For older versions of Claude Code, in two steps:
 /plugin marketplace add Canni22/dauerbetrieb
 /plugin install dauerbetrieb@code-labor
 ```
+
+Or download the ZIP from the [latest release](https://github.com/Canni22/dauerbetrieb/releases/latest) and upload it on [claude.ai/plugins](https://claude.ai/plugins). It then also loads in Claude Code when you sign in with the same account.
 
 ## Commands
 
@@ -79,6 +85,8 @@ One local script, `scripts/dauerbetrieb.mjs`, started by hooks: when a window op
 
 - Claude Code 2.1.290 or later, in the terminal, in VS Code or in the Code tab of the desktop app
 - Node.js 18 or later on your PATH
+
+Every change is tested on Windows, macOS and Linux inside the real Claude Code, with scripted replies in place of the model. No account data is involved.
 
 In regular Claude chats only the instructions of `/dauerbetrieb:start` are available. The automatic part needs Claude Code.
 
