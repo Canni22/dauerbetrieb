@@ -23,7 +23,7 @@ Bei älteren Versionen von Claude Code in zwei Schritten:
 /plugin install dauerbetrieb@code-labor
 ```
 
-Oder du lädst das ZIP aus der [neuesten Version](https://github.com/Canni22/dauerbetrieb/releases/latest) auf [claude.ai/plugins](https://claude.ai/plugins) hoch. Mit demselben Konto ist es dann auch in Claude Code da.
+Oder du öffnest [claude.ai/plugins](https://claude.ai/plugins), wählst „Add marketplace“ und gibst `Canni22/dauerbetrieb` ein. Mit demselben Konto ist das Plugin dann auch in Claude Code da.
 
 ## Befehle
 
