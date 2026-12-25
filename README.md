@@ -25,6 +25,8 @@ For older versions of Claude Code, in two steps:
 
 Or open [claude.ai/plugins](https://claude.ai/plugins), choose "Add marketplace" and enter `Canni22/dauerbetrieb`. The plugin then also loads in Claude Code when you sign in with the same account.
 
+For a new version, type `/plugin`, open Marketplaces, choose `code-labor` and then Update marketplace.
+
 ## Commands
 
 | Command | What it does |
@@ -35,6 +37,8 @@ Or open [claude.ai/plugins](https://claude.ai/plugins), choose "Add marketplace"
 | `/dauerbetrieb:start plan.md` | Work through a plan in this window. Also works while the plugin is off |
 
 To pause a run, type `stop`. To interrupt immediately, press Esc.
+
+Want to hear when a run is done? [Calm Agent Sounds](https://github.com/Canni22/calm-agent-sounds) plays a quiet sound at the end, and only then.
 
 ## Examples
 
